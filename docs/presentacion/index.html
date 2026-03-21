@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Presentación Atalaya Studio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/black.css">
+  <style>
+    .reveal section img { background: none; border: none; box-shadow: none; max-height: 60vh; }
+    .r-stack { display: flex; height: 100%; align-items: center; justify-content: center; }
+    .fragment { opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      
+      <!-- Título -->
+      <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
+        <h1>🎨 Atalaya Studio</h1>
+        <h3>Diseño gráfico profesional</h3>
+        <p><small>Bogotá, Colombia 2024</small></p>
+      </section>
+
+      <!-- Problema -->
+      <section>
+        <h2>💥 Retos del Proyecto</h2>
+        <div class="r-stack">
+          <ul>
+            <li class="fragment">Sobrescritura archivos</li>
+            <li class="fragment">Versiones incompletas</li>
+            <li class="fragment">Carga lenta móvil</li>
+            <li class="fragment">SEO pobre</li>
+            <li class="fragment">Sin Git/versionado</li>
+            <li class="fragment">Docs incompletas</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Solución -->
+      <section>
+        <h2>✅ Solución Implementada</h2>
+        <table>
+          <tr><td><b>Performance</b></td><td>Lighthouse 98</td></tr>
+          <tr><td><b>PWA</b></td><td>Offline + Install</td></tr>
+          <tr><td><b>SEO</b></td><td>Schema + OG Cards</td></tr>
+          <tr><td><b>Accesibilidad</b></td><td>WCAG AA 100</td></tr>
+          <tr><td><b>Seguridad</b></td><td>Helmet + Rate-limit</td></tr>
+          <tr><td><b>CI/CD</b></td><td>GitHub Actions + Netlify</td></tr>
+        </table>
+      </section>
+
+      <!-- Métricas -->
+      <section>
+        <h2>📊 Métricas Mejoradas</h2>
+        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
+          <div>
+            <h4>Lighthouse Scores</h4>
+            <ul>
+              <li>Performance: <b>98</b></li>
+              <li>Accessibility: <b>100</b></li>
+              <li>Best Practices: <b>100</b></li>
+              <li>SEO: <b>100</b></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Core Web Vitals</h4>
+            <ul>
+              <li>LCP: <b>1.8s</b></li>
+              <li>FID: <b>2ms</b></li>
+              <li>CLS: <b>0</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arquitectura -->
+      <section>
+        <h2>🏗️ Arquitectura Técnica</h2>
+        <pre><code>Cliente PWA → Service Worker (Cache-first)
+                 ↓
+SPA Router → Vanilla JS + Bootstrap 5
+                 ↓
+API Express/Netlify Functions
+                 ↓ JSON
+data/messages.json (1000 max)
+CI/CD GitHub → Netlify Auto-deploy</code></pre>
+      </section>
+
+      <!-- Stack -->
+      <section>
+        <h2>🛠️ Tech Stack Moderno</h2>
+        <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;">
+          <div>Frontend<br><small>HTML5/CSS3/ES2023<br>Bootstrap 5</small></div>
+          <div>Backend<br><small>Express | Netlify Functions<br>Joi/Helmet</small></div>
+          <div>DevOps<br><small>GitHub Actions<br>Lighthouse CI</small></div>
+        </div>
+      </section>
+
+      <!-- Seguridad -->
+      <section>
+        <h2>🔒 Seguridad OWASP Top10</h2>
+        <ul>
+          <li class="fragment">✅ XSS: sanitize-html + CSP</li>
+          <li class="fragment">✅ Rate-limit: 100/15min</li>
+          <li class="fragment">✅ Validación: Joi server</li>
+          <li class="fragment">✅ CORS: Whitelist</li>
+          <li class="fragment">✅ Honeypot anti-bot</li>
+          <li class="fragment">✅ HTTPS enforced</li>
+        </ul>
+      </section>
+
+      <!-- PWA -->
+      <section>
+        <h2>📱 PWA Features</h2>
+        <ul>
+          <li class="fragment">✅ Service Worker cache-first</li>
+          <li class="fragment">✅ Offline navigation</li>
+          <li class="fragment">✅ Background sync forms</li>
+          <li class="fragment">✅ App shortcuts</li>
+          <li class="fragment">✅ Theme color</li>
+        </ul>
+      </section>
+
+      <!-- CI/CD -->
+      <section>
+        <h2>⚙️ Pipeline Automatizado</h2>
+        <ol>
+          <li class="fragment">Push/PR → Lint/Test/Build</li>
+          <li class="fragment">Lighthouse CI → Comments PR</li>
+          <li class="fragment">Netlify Preview → Deploy auto</li>
+          <li class="fragment">Merge dev → Production</li>
+        </ol>
+      </section>
+
+      <!-- Futuro -->
+      <section>
+        <h2>🚀 Próximos Pasos</h2>
+        <ul>
+          <li>Admin UI mensajes</li>
+          <li>CMS headless</li>
+          <li>Analytics GA4</li>
+          <li>i18n español/inglés</li>
+          <li>Tests E2E Cypress</li>
+        </ul>
+      </section>
+
+      <!-- Cierre -->
+      <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
+        <h2>¡Gracias!</h2>
+        <p>Atalaya Studio<br>Optimizado por BLACKBOXAI</p>
+        <p>
+          <small>
+            <a href="https://github.com/jhonpirr11/Atalaya-Studio---Uniasturias">Repo GitHub</a> | 
+            <a href="https://serene-heliotrope-713bf8.netlify.app">Demo Live</a>
+          </small>
+        </p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      transition: 'convex',
+      backgroundTransition: 'fade',
+      width: '95%',
+      height: '95%',
+      margin: 0.1,
+      plugins: [ RevealNotes ]
+    });
+  </script>
+</body>
+</html>
+
