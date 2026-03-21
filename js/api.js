@@ -22,21 +22,21 @@ export async function getTestimonials() {
         const testimonials = [
             {
                 id: 1,
-                texto: "Atalaya transformó completamente nuestra identidad de marca. Superaron todas nuestras expectativas con un diseño excepcional.",
+                texto: "Atalaya transformó completamente nuestra identidad de marca. Superaron nuestras expectativas.",
                 autor: "Shakira Gómez",
                 cargo: "Directora de Marketing, TechCorp Colombia"
             },
             {
                 id: 2,
-                texto: "El trabajo de Atalaya fue profesional, creativo y entregado a tiempo. Altamente recomendado.",
+                texto: "Trabajar con Atalaya fue una experiencia increíble.",
                 autor: "Carlos Ramírez",
                 cargo: "Fundador & CEO, Startup123"
             },
             {
                 id: 3,
-                texto: "Desde el logo hasta las redes sociales, Atalaya creó una identidad coherente que representa perfectamente nuestra visión.",
-                autor: "María López",
-                cargo: "Gerente Creativa, BrandNew Agency"
+                texto: "Y si alguna vez sentiste algo lindo por míPerdóname, perdónameSi alguna vez sentiste algo lindo por míPerdóname, perdóname, bebé.",
+                autor: "La factoria",
+                cargo: "Eddy Loveer"
             }
         ];
 

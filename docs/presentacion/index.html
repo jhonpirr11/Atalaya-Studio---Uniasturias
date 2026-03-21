@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <title>Presentación Atalaya Studio</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/black.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/white.css">
   <style>
     .reveal section img { background: none; border: none; box-shadow: none; max-height: 60vh; }
     .r-stack { display: flex; height: 100%; align-items: center; justify-content: center; }
     .fragment { opacity: 0.5; }
+    .design-showcase { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; text-align: center; }
+    .color-palette { display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; }
+    .color-swatch { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #333; }
+    .feature-card { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 0.5rem; }
   </style>
 </head>
 <body>
@@ -18,141 +22,173 @@
       <!-- Título -->
       <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
         <h1>🎨 Atalaya Studio</h1>
-        <h3>Diseño gráfico profesional</h3>
-        <p><small>Bogotá, Colombia 2024</small></p>
+        <h3>Diseño gráfico que conecta con tu audiencia</h3>
+        <p><small>Bogotá, Colombia 2026</small></p>
       </section>
 
-      <!-- Problema -->
+      <!-- ¿Qué somos? -->
       <section>
-        <h2>💥 Retos del Proyecto</h2>
+        <h2>¿Quiénes somos?</h2>
         <div class="r-stack">
-          <ul>
-            <li class="fragment">Sobrescritura archivos</li>
-            <li class="fragment">Versiones incompletas</li>
-            <li class="fragment">Carga lenta móvil</li>
-            <li class="fragment">SEO pobre</li>
-            <li class="fragment">Sin Git/versionado</li>
-            <li class="fragment">Docs incompletas</li>
-          </ul>
+          <div>
+            <h3>Atalaya Studio</h3>
+            <p>Estudio de diseño gráfico profesional especializado en:</p>
+            <ul>
+              <li class="fragment">Identidad visual y branding</li>
+              <li class="fragment">Diseño digital y web</li>
+              <li class="fragment">Material publicitario</li>
+              <li class="fragment">Diseño para impresión</li>
+            </ul>
+            <p class="fragment"><strong>¡Creamos marcas que enamoran!</strong></p>
+          </div>
         </div>
       </section>
 
-      <!-- Solución -->
+      <!-- Diseño Visual -->
       <section>
-        <h2>✅ Solución Implementada</h2>
-        <table>
-          <tr><td><b>Performance</b></td><td>Lighthouse 98</td></tr>
-          <tr><td><b>PWA</b></td><td>Offline + Install</td></tr>
-          <tr><td><b>SEO</b></td><td>Schema + OG Cards</td></tr>
-          <tr><td><b>Accesibilidad</b></td><td>WCAG AA 100</td></tr>
-          <tr><td><b>Seguridad</b></td><td>Helmet + Rate-limit</td></tr>
-          <tr><td><b>CI/CD</b></td><td>GitHub Actions + Netlify</td></tr>
-        </table>
+        <h2>🎨 Nuestro Diseño</h2>
+        <div class="design-showcase">
+          <div>
+            <h4>Colores</h4>
+            <div class="color-palette">
+              <div class="color-swatch" style="background: #6c5ce7;" title="Morado Principal"></div>
+              <div class="color-swatch" style="background: #a29bfe;" title="Morado Claro"></div>
+              <div class="color-swatch" style="background: #f8f9fa;" title="Gris Claro"></div>
+              <div class="color-swatch" style="background: #1e293b;" title="Gris Oscuro"></div>
+            </div>
+            <p>Paleta moderna y profesional</p>
+          </div>
+          <div>
+            <h4>Tipografía</h4>
+            <p style="font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600;">Inter</p>
+            <p>Fuente moderna y legible</p>
+          </div>
+        </div>
       </section>
 
-      <!-- Métricas -->
+      <!-- Experiencia de Usuario -->
       <section>
-        <h2>📊 Métricas Mejoradas</h2>
+        <h2>👤 Experiencia de Usuario</h2>
+        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
+          <div class="feature-card">
+            <h4>🌙 Modo Oscuro</h4>
+            <p>Cambia entre tema claro y oscuro según tu preferencia</p>
+          </div>
+          <div class="feature-card">
+            <h4>📱 Móvil Primero</h4>
+            <p>Diseñado para verse perfecto en cualquier dispositivo</p>
+          </div>
+          <div class="feature-card">
+            <h4>⚡ Súper Rápido</h4>
+            <p>Carga en menos de 2 segundos</p>
+          </div>
+          <div class="feature-card">
+            <h4>🔄 Sin Conexión</h4>
+            <p>Funciona incluso sin internet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funcionalidades Clave -->
+      <section>
+        <h2>✨ Lo que puedes hacer</h2>
+        <ul>
+          <li class="fragment">📧 <strong>Contactar fácilmente</strong> - Formulario simple y seguro</li>
+          <li class="fragment">🌟 <strong>Ver testimonios</strong> - Opiniones de clientes reales</li>
+          <li class="fragment">📱 <strong>Instalar como app</strong> - Acceso directo desde tu teléfono</li>
+          <li class="fragment">🎯 <strong>Explorar servicios</strong> - Descubre lo que ofrecemos</li>
+          <li class="fragment">💬 <strong>Saludo personalizado</strong> - Te recordamos tu nombre</li>
+        </ul>
+      </section>
+
+      <!-- Beneficios para el Cliente -->
+      <section>
+        <h2>💡 ¿Por qué elegirnos?</h2>
+        <div class="r-stack">
+          <div>
+            <h3>Profesionalismo</h3>
+            <p>Trabajamos con pasión y dedicación</p>
+            <h3>Rapidez</h3>
+            <p>Entregas puntuales y eficientes</p>
+            <h3>Creatividad</h3>
+            <p>Diseños únicos que destacan</p>
+            <h3>Confianza</h3>
+            <p>Clientes satisfechos nos respaldan</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonios -->
+      <section>
+        <h2>⭐ Lo que dicen nuestros clientes</h2>
+        <blockquote>
+          "Y si alguna vez sentiste algo lindo por míPerdóname, perdónameSi alguna vez sentiste algo lindo por míPerdóname, perdóname, bebé."
+        </blockquote>
+        <cite>- Shakira Gómez, Directora de Marketing</cite>
+      </section>
+
+      <!-- Métricas Simples -->
+      <section>
+        <h2>📊 Resultados</h2>
+        <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; text-align: center;">
+          <div>
+            <h3>98%</h3>
+            <p>Performance</p>
+          </div>
+          <div>
+            <h3>100%</h3>
+            <p>Accesibilidad</p>
+          </div>
+          <div>
+            <h3>1.8s</h3>
+            <p>Tiempo de carga</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tecnología (breve) -->
+      <section>
+        <h2>🛠️ Tecnología Moderna</h2>
+        <p>Usamos las mejores herramientas para crear experiencias increíbles:</p>
+        <ul>
+          <li class="fragment">💻 Diseño responsive para todos los dispositivos</li>
+          <li class="fragment">🔒 Seguridad avanzada para proteger tus datos</li>
+          <li class="fragment">⚡ Optimización para velocidad</li>
+          <li class="fragment">📱 Funciona como una app nativa</li>
+        </ul>
+      </section>
+
+      <!-- Documentación -->
+      <section>
+        <h2>📚 Todo Documentado</h2>
         <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
           <div>
-            <h4>Lighthouse Scores</h4>
+            <h4>Para Usuarios</h4>
             <ul>
-              <li>Performance: <b>98</b></li>
-              <li>Accessibility: <b>100</b></li>
-              <li>Best Practices: <b>100</b></li>
-              <li>SEO: <b>100</b></li>
+              <li>Guía paso a paso</li>
+              <li>Preguntas frecuentes</li>
+              <li>Soluciones a problemas</li>
             </ul>
           </div>
           <div>
-            <h4>Core Web Vitals</h4>
+            <h4>Para Desarrolladores</h4>
             <ul>
-              <li>LCP: <b>1.8s</b></li>
-              <li>FID: <b>2ms</b></li>
-              <li>CLS: <b>0</b></li>
+              <li>Arquitectura técnica</li>
+              <li>API y funcionalidades</li>
+              <li>Guías de instalación</li>
             </ul>
           </div>
         </div>
-      </section>
-
-      <!-- Arquitectura -->
-      <section>
-        <h2>🏗️ Arquitectura Técnica</h2>
-        <pre><code>Cliente PWA → Service Worker (Cache-first)
-                 ↓
-SPA Router → Vanilla JS + Bootstrap 5
-                 ↓
-API Express/Netlify Functions
-                 ↓ JSON
-data/messages.json (1000 max)
-CI/CD GitHub → Netlify Auto-deploy</code></pre>
-      </section>
-
-      <!-- Stack -->
-      <section>
-        <h2>🛠️ Tech Stack Moderno</h2>
-        <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;">
-          <div>Frontend<br><small>HTML5/CSS3/ES2023<br>Bootstrap 5</small></div>
-          <div>Backend<br><small>Express | Netlify Functions<br>Joi/Helmet</small></div>
-          <div>DevOps<br><small>GitHub Actions<br>Lighthouse CI</small></div>
-        </div>
-      </section>
-
-      <!-- Seguridad -->
-      <section>
-        <h2>🔒 Seguridad OWASP Top10</h2>
-        <ul>
-          <li class="fragment">✅ XSS: sanitize-html + CSP</li>
-          <li class="fragment">✅ Rate-limit: 100/15min</li>
-          <li class="fragment">✅ Validación: Joi server</li>
-          <li class="fragment">✅ CORS: Whitelist</li>
-          <li class="fragment">✅ Honeypot anti-bot</li>
-          <li class="fragment">✅ HTTPS enforced</li>
-        </ul>
-      </section>
-
-      <!-- PWA -->
-      <section>
-        <h2>📱 PWA Features</h2>
-        <ul>
-          <li class="fragment">✅ Service Worker cache-first</li>
-          <li class="fragment">✅ Offline navigation</li>
-          <li class="fragment">✅ Background sync forms</li>
-          <li class="fragment">✅ App shortcuts</li>
-          <li class="fragment">✅ Theme color</li>
-        </ul>
-      </section>
-
-      <!-- CI/CD -->
-      <section>
-        <h2>⚙️ Pipeline Automatizado</h2>
-        <ol>
-          <li class="fragment">Push/PR → Lint/Test/Build</li>
-          <li class="fragment">Lighthouse CI → Comments PR</li>
-          <li class="fragment">Netlify Preview → Deploy auto</li>
-          <li class="fragment">Merge dev → Production</li>
-        </ol>
-      </section>
-
-      <!-- Futuro -->
-      <section>
-        <h2>🚀 Próximos Pasos</h2>
-        <ul>
-          <li>Admin UI mensajes</li>
-          <li>CMS headless</li>
-          <li>Analytics GA4</li>
-          <li>i18n español/inglés</li>
-          <li>Tests E2E Cypress</li>
-        </ul>
       </section>
 
       <!-- Cierre -->
       <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
-        <h2>¡Gracias!</h2>
-        <p>Atalaya Studio<br>Optimizado por BLACKBOXAI</p>
+        <h2>¡Hablemos de tu proyecto!</h2>
+        <p>Atalaya Studio<br>Diseño gráfico profesional</p>
         <p>
           <small>
-            <a href="https://github.com/jhonpirr11/Atalaya-Studio---Uniasturias">Repo GitHub</a> | 
-            <a href="https://serene-heliotrope-713bf8.netlify.app">Demo Live</a>
+            <a href="https://github.com/jhonpirr11/Atalaya-Studio---Uniasturias">Ver código</a> | 
+            <a href="https://serene-heliotrope-713bf8.netlify.app">Visitar sitio</a>
           </small>
         </p>
       </section>
@@ -165,7 +201,7 @@ CI/CD GitHub → Netlify Auto-deploy</code></pre>
   <script>
     Reveal.initialize({
       hash: true,
-      transition: 'convex',
+      transition: 'slide',
       backgroundTransition: 'fade',
       width: '95%',
       height: '95%',
