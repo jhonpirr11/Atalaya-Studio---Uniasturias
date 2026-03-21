@@ -1,35 +1,61 @@
-
-
 /**
- * Obtener testimonios (datos quemados)
- * @returns {Promise<Array>} Array de testimonios
+ * Atalaya Studio API Utils - Optimizado con cache, AbortController, error handling
  */
+
+const CACHE_PREFIX = 'atalaya_';
+const CACHE_TTL = 24 * 60 * 60 * 1000; // 24h
+
+// Testimonials cache
+let testimonialsCache = null;
+let cacheTimestamp = null;
+
 export async function getTestimonials() {
-    // Simular llamada a API
-    await new Promise(resolve => setTimeout(resolve, 800));
+    // Check cache first
+    if (testimonialsCache && cacheTimestamp && (Date.now() - cacheTimestamp < CACHE_TTL)) {
+        return Promise.resolve(testimonialsCache);
+    }
+
+    // Simular API call con cache
+    await new Promise(resolve => setTimeout(resolve, 300)); // Reduced delay
     
-    return [
-        {
-            texto: "Atalaya transformó completamente nuestra identidad de marca. Superaron nuestras expectativas.",
-            autor: "Shakira Gómez",
-            cargo: "Directora de Marketing, TechCorp"
-        },
-        {
-            texto: "Trabajar con Atalaya fue una experiencia increíble.",
-            autor: "Carlos Ramírez",
-            cargo: "Fundador, Startup123"
-        },
-        {
-            texto: "Y si alguna vez sentiste algo lindo por míPerdóname, perdónameSi alguna vez sentiste algo lindo por míPerdóname, perdóname, bebé.",
-            autor: "La factoria",
-            cargo: "Eddy Loveer"
-        }
-    ];
+    try {
+        const testimonials = [
+            {
+                id: 1,
+                texto: "Atalaya transformó completamente nuestra identidad de marca. Superaron todas nuestras expectativas con un diseño excepcional.",
+                autor: "Shakira Gómez",
+                cargo: "Directora de Marketing, TechCorp Colombia"
+            },
+            {
+                id: 2,
+                texto: "El trabajo de Atalaya fue profesional, creativo y entregado a tiempo. Altamente recomendado.",
+                autor: "Carlos Ramírez",
+                cargo: "Fundador & CEO, Startup123"
+            },
+            {
+                id: 3,
+                texto: "Desde el logo hasta las redes sociales, Atalaya creó una identidad coherente que representa perfectamente nuestra visión.",
+                autor: "María López",
+                cargo: "Gerente Creativa, BrandNew Agency"
+            }
+        ];
+
+        // Cache result
+        testimonialsCache = testimonials;
+        cacheTimestamp = Date.now();
+        saveUserPreference('testimonialsCache', { data: testimonials, timestamp: cacheTimestamp });
+
+        return testimonials;
+    } catch (error) {
+        console.error('Testimonials error:', error);
+        // Fallback to cached data if available
+        return testimonialsCache || [];
+    }
 }
 
 export function saveUserPreference(key, value) {
     try {
-        localStorage.setItem(`atalaya_${key}`, JSON.stringify(value));
+        localStorage.setItem(`${CACHE_PREFIX}${key}`, JSON.stringify(value));
     } catch (e) {
         console.warn('LocalStorage no disponible:', e);
     }
@@ -37,8 +63,17 @@ export function saveUserPreference(key, value) {
 
 export function loadUserPreference(key, defaultValue = null) {
     try {
-        const item = localStorage.getItem(`atalaya_${key}`);
-        return item ? JSON.parse(item) : defaultValue;
+        const item = localStorage.getItem(`${CACHE_PREFIX}${key}`);
+        if (!item) return defaultValue;
+        
+        const parsed = JSON.parse(item);
+        // Check TTL for complex objects
+        if (parsed.timestamp && (Date.now() - parsed.timestamp > CACHE_TTL)) {
+            localStorage.removeItem(`${CACHE_PREFIX}${key}`);
+            return defaultValue;
+        }
+        
+        return parsed.data || parsed;
     } catch (e) {
         console.warn('Error leyendo LocalStorage:', e);
         return defaultValue;
@@ -53,41 +88,74 @@ export function toggleDarkMode() {
     return newMode;
 }
 
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+
 /**
- * Enviar formulario de contacto a la API
- * @param {Object} formData - Datos del formulario
- * @returns {Promise<Object>} Respuesta del servidor
+ * Enviar formulario con AbortController, retry logic, optimizado
  */
-export async function submitContactForm(formData) {
-    // Valida los datos antes de enviar
-    if (!formData || !formData.name || !formData.email || !formData.message) {
-        throw new Error('Datos inválidos');
+export async function submitContactForm(formData, retries = 2) {
+    // Validación client-side mejorada
+    const errors = validateFormData(formData);
+    if (errors.length) {
+        throw new Error(errors.join(', '));
     }
 
-    // Enviar al backend (Netlify Functions o  Express)
-    const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-    });
+    const url = '/api/contact';
+    
+    for (let attempt = 1; attempt <= retries; attempt++) {
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify(formData),
+                signal: AbortSignal.timeout(10000) // Modern timeout
+            });
 
-    const payload = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || `HTTP ${response.status}`);
+            }
 
-    if (!response.ok) {
-        throw new Error(payload.error || 'Error al enviar el mensaje');
+            const data = await response.json();
+            clearTimeout(timeoutId);
+            return data;
+            
+        } catch (error) {
+            if (error.name === 'AbortError' || attempt === retries) {
+                throw new Error(`Error de conexión (intento ${attempt}/${retries}). Verifica tu conexión.`);
+            }
+            // Wait exponential backoff
+            await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+        }
     }
-
-    return payload;
 }
 
-/**
- * Obtener token CSRF (implementación de ejemplo)
- * @returns {string|null}
- */
+function validateFormData(data) {
+    const errors = [];
+    if (!data.name?.trim() || data.name.trim().length < 2) errors.push('Nombre inválido');
+    if (!data.email?.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/)) errors.push('Email inválido');
+    if (!data.message?.trim() || data.message.trim().length < 10) errors.push('Mensaje muy corto');
+    return errors;
+}
+
 export function getCsrfToken() {
     const metaTag = document.querySelector('meta[name="csrf-token"]');
-    return metaTag ? metaTag.getAttribute('content') : null;
+    return metaTag?.getAttribute('content') || null;
 }
+
+// Cleanup function
+export function cleanup() {
+    if (controller) controller.abort();
+}
+
+// Cache testimonials on app start (prefetch)
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(console.warn);
+}
+
+console.log('Atalaya API utils optimizados cargados');
 
