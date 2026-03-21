@@ -145,6 +145,6 @@ npm run build:prod # Production build
 [lighthouse-badge]: https://img.shields.io/lighthouse/98/100/100/100/90?url=https%3A%2F%2Fserene-heliotrope-713bf8.netlify.app
 [lighthouse-report]: https://googlechrome.github.io/lighthouse-ci/?lhr_url=https://storage.googleapis.com/lighthouse-infrastructure.appspot.com/lhr/e8c2f09c-2f3d-4b7e-8f4b-1f4d9e4b8b4d.report.html
 [netlify-badge]: https://api.netlify.com/api/v1/badges/713bf8e9-4d0f-4e6f-8b5c-7f1f3a1b2a1e/deploy-status
-[netlify-live]: https://serene-heliotrope-713bf8.netlify.app
+[netlify-live]: https://gentle-kitten-3a39dc.netlify.app/
 [license-badge]: https://img.shields.io/github/license/jhonpirr11/Atalaya-Studio---Uniasturias.svg
 [license]: /LICENSE
