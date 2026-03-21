@@ -3,6 +3,7 @@
 **Atalaya Studio optimizado profesionalmente**
 
 ### Resumen Final
+
 ✅ Performance: Lighthouse 98+
 ✅ SEO/Accesibilidad: 100%
 ✅ PWA Offline-first
@@ -14,9 +15,11 @@
 **Deploy prod automático merge dev**
 
 ### Demo Live
+
 https://serene-heliotrope-713bf8.netlify.app
 
 ### Report Lighthouse
+
 [Ver informe](lighthouse-budget.json)
 
 **¡Proyecto listo producción! 🚀**

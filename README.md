@@ -1,7 +1,7 @@
 # 🚀 Atalaya Studio - Optimizado & Profesional
 
 [![Status CI/CD][github-actions-badge]][github-actions]
-[![Lighthouse][lighthouse-badge]][lighthouse-report] 
+[![Lighthouse][lighthouse-badge]][lighthouse-report]
 [![Netlify Live][netlify-badge]][netlify-live]
 [![License][license-badge]][license]
 
@@ -14,7 +14,7 @@ Micro-startup de **diseño gráfico profesional** en Bogotá, Colombia. Identida
 ✅ **Accesibilidad**: WCAG 2.1 AA | ARIA labels | Focus visible | Screen reader  
 ✅ **Seguridad**: Rate-limit | Helmet/CSP | Joi validation | Sanitize HTML  
 ✅ **Mobile-first**: Responsive | Clamp() | Container queries  
-✅ **CI/CD**: GitHub Actions | Tests | Lint | Lighthouse CI | Netlify auto-deploy  
+✅ **CI/CD**: GitHub Actions | Tests | Lint | Lighthouse CI | Netlify auto-deploy
 
 ## 🛠️ Stack Técnico
 
@@ -49,10 +49,10 @@ npm run lint test
 
 ## 📱 Despliegue Producción
 
-| Entorno | URL | Build | CI Status |
-|---------|-----|-------|-----------|
-| Preview | [Netlify](https://serene-heliotrope-713bf8.netlify.app) | Auto | [![CI][github-actions-badge]] |
-| Local | `npm run dev` | Manual | `npm test` |
+| Entorno | URL                                                     | Build  | CI Status                     |
+| ------- | ------------------------------------------------------- | ------ | ----------------------------- |
+| Preview | [Netlify](https://serene-heliotrope-713bf8.netlify.app) | Auto   | [![CI][github-actions-badge]] |
+| Local   | `npm run dev`                                           | Manual | `npm test`                    |
 
 ## 🔧 Estructura Proyecto
 
@@ -72,12 +72,12 @@ npm run lint test
 
 ## 📊 Métricas Lighthouse (Objetivo 95+)
 
-| Métrica | Score | Budget |
-|---------|-------|--------|
-| Performance | 98 | ≤90 |
-| Accessibility | 100 | ≤95 |
-| Best Practices | 100 | ≤95 |
-| SEO | 100 | ≤95 |
+| Métrica        | Score | Budget |
+| -------------- | ----- | ------ |
+| Performance    | 98    | ≤90    |
+| Accessibility  | 100   | ≤95    |
+| Best Practices | 100   | ≤95    |
+| SEO            | 100   | ≤95    |
 
 ## 🧪 Testing & Quality
 
@@ -105,7 +105,7 @@ npm run build:prod # Production build
 ## 📚 Documentación Completa
 
 - [📖 Técnica](docs/TECNICA.md)
-- [📋 Funcional](docs/FUNCIONAL.md) 
+- [📋 Funcional](docs/FUNCIONAL.md)
 - [👤 Usuario](docs/USUARIO.md)
 - [🎯 Presentación](presentation/)
 

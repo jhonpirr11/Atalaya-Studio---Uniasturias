@@ -1,214 +1,323 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <meta charset="utf-8">
-  <title>Presentación Atalaya Studio</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/white.css">
-  <style>
-    .reveal section img { background: none; border: none; box-shadow: none; max-height: 60vh; }
-    .r-stack { display: flex; height: 100%; align-items: center; justify-content: center; }
-    .fragment { opacity: 0.5; }
-    .design-showcase { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; text-align: center; }
-    .color-palette { display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; }
-    .color-swatch { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #333; }
-    .feature-card { background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 0.5rem; }
-  </style>
-</head>
-<body>
-  <div class="reveal">
-    <div class="slides">
-      
-      <!-- Título -->
-      <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
-        <h1>🎨 Atalaya Studio</h1>
-        <h3>Diseño gráfico que conecta con tu audiencia</h3>
-        <p><small>Bogotá, Colombia 2026</small></p>
-      </section>
+  <head>
+    <meta charset="utf-8" />
+    <title>Presentación Atalaya Studio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/theme/white.css"
+    />
+    <style>
+      .reveal section img {
+        background: none;
+        border: none;
+        box-shadow: none;
+        max-height: 60vh;
+      }
+      .r-stack {
+        display: flex;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+      }
+      .fragment {
+        opacity: 0.5;
+      }
+      .design-showcase {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        text-align: center;
+      }
+      .color-palette {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+      .color-swatch {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 2px solid #333;
+      }
+      .feature-card {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Título -->
+        <section
+          data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)"
+        >
+          <h1>🎨 Atalaya Studio</h1>
+          <h3>Diseño gráfico que conecta con tu audiencia</h3>
+          <p><small>Bogotá, Colombia 2026</small></p>
+        </section>
 
-      <!-- ¿Qué somos? -->
-      <section>
-        <h2>¿Quiénes somos?</h2>
-        <div class="r-stack">
-          <div>
-            <h3>Atalaya Studio</h3>
-            <p>Estudio de diseño gráfico profesional especializado en:</p>
-            <ul>
-              <li class="fragment">Identidad visual y branding</li>
-              <li class="fragment">Diseño digital y web</li>
-              <li class="fragment">Material publicitario</li>
-              <li class="fragment">Diseño para impresión</li>
-            </ul>
-            <p class="fragment"><strong>¡Creamos marcas que enamoran!</strong></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Diseño Visual -->
-      <section>
-        <h2>🎨 Nuestro Diseño</h2>
-        <div class="design-showcase">
-          <div>
-            <h4>Colores</h4>
-            <div class="color-palette">
-              <div class="color-swatch" style="background: #6c5ce7;" title="Morado Principal"></div>
-              <div class="color-swatch" style="background: #a29bfe;" title="Morado Claro"></div>
-              <div class="color-swatch" style="background: #f8f9fa;" title="Gris Claro"></div>
-              <div class="color-swatch" style="background: #1e293b;" title="Gris Oscuro"></div>
+        <!-- ¿Qué somos? -->
+        <section>
+          <h2>¿Quiénes somos?</h2>
+          <div class="r-stack">
+            <div>
+              <h3>Atalaya Studio</h3>
+              <p>Estudio de diseño gráfico profesional especializado en:</p>
+              <ul>
+                <li class="fragment">Identidad visual y branding</li>
+                <li class="fragment">Diseño digital y web</li>
+                <li class="fragment">Material publicitario</li>
+                <li class="fragment">Diseño para impresión</li>
+              </ul>
+              <p class="fragment">
+                <strong>¡Creamos marcas que enamoran!</strong>
+              </p>
             </div>
-            <p>Paleta moderna y profesional</p>
           </div>
-          <div>
-            <h4>Tipografía</h4>
-            <p style="font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600;">Inter</p>
-            <p>Fuente moderna y legible</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Experiencia de Usuario -->
-      <section>
-        <h2>👤 Experiencia de Usuario</h2>
-        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
-          <div class="feature-card">
-            <h4>🌙 Modo Oscuro</h4>
-            <p>Cambia entre tema claro y oscuro según tu preferencia</p>
+        <!-- Diseño Visual -->
+        <section>
+          <h2>🎨 Nuestro Diseño</h2>
+          <div class="design-showcase">
+            <div>
+              <h4>Colores</h4>
+              <div class="color-palette">
+                <div
+                  class="color-swatch"
+                  style="background: #6c5ce7"
+                  title="Morado Principal"
+                ></div>
+                <div
+                  class="color-swatch"
+                  style="background: #a29bfe"
+                  title="Morado Claro"
+                ></div>
+                <div
+                  class="color-swatch"
+                  style="background: #f8f9fa"
+                  title="Gris Claro"
+                ></div>
+                <div
+                  class="color-swatch"
+                  style="background: #1e293b"
+                  title="Gris Oscuro"
+                ></div>
+              </div>
+              <p>Paleta moderna y profesional</p>
+            </div>
+            <div>
+              <h4>Tipografía</h4>
+              <p
+                style="
+                  font-family: &quot;Inter&quot;, sans-serif;
+                  font-size: 2rem;
+                  font-weight: 600;
+                "
+              >
+                Inter
+              </p>
+              <p>Fuente moderna y legible</p>
+            </div>
           </div>
-          <div class="feature-card">
-            <h4>📱 Móvil Primero</h4>
-            <p>Diseñado para verse perfecto en cualquier dispositivo</p>
-          </div>
-          <div class="feature-card">
-            <h4>⚡ Súper Rápido</h4>
-            <p>Carga en menos de 2 segundos</p>
-          </div>
-          <div class="feature-card">
-            <h4>🔄 Sin Conexión</h4>
-            <p>Funciona incluso sin internet</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Funcionalidades Clave -->
-      <section>
-        <h2>✨ Lo que puedes hacer</h2>
-        <ul>
-          <li class="fragment">📧 <strong>Contactar fácilmente</strong> - Formulario simple y seguro</li>
-          <li class="fragment">🌟 <strong>Ver testimonios</strong> - Opiniones de clientes reales</li>
-          <li class="fragment">📱 <strong>Instalar como app</strong> - Acceso directo desde tu teléfono</li>
-          <li class="fragment">🎯 <strong>Explorar servicios</strong> - Descubre lo que ofrecemos</li>
-          <li class="fragment">💬 <strong>Saludo personalizado</strong> - Te recordamos tu nombre</li>
-        </ul>
-      </section>
-
-      <!-- Beneficios para el Cliente -->
-      <section>
-        <h2>💡 ¿Por qué elegirnos?</h2>
-        <div class="r-stack">
-          <div>
-            <h3>Profesionalismo</h3>
-            <p>Trabajamos con pasión y dedicación</p>
-            <h3>Rapidez</h3>
-            <p>Entregas puntuales y eficientes</p>
-            <h3>Creatividad</h3>
-            <p>Diseños únicos que destacan</p>
-            <h3>Confianza</h3>
-            <p>Clientes satisfechos nos respaldan</p>
+        <!-- Experiencia de Usuario -->
+        <section>
+          <h2>👤 Experiencia de Usuario</h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 2rem;
+            "
+          >
+            <div class="feature-card">
+              <h4>🌙 Modo Oscuro</h4>
+              <p>Cambia entre tema claro y oscuro según tu preferencia</p>
+            </div>
+            <div class="feature-card">
+              <h4>📱 Móvil Primero</h4>
+              <p>Diseñado para verse perfecto en cualquier dispositivo</p>
+            </div>
+            <div class="feature-card">
+              <h4>⚡ Súper Rápido</h4>
+              <p>Carga en menos de 2 segundos</p>
+            </div>
+            <div class="feature-card">
+              <h4>🔄 Sin Conexión</h4>
+              <p>Funciona incluso sin internet</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Testimonios -->
-      <section>
-        <h2>⭐ Lo que dicen nuestros clientes</h2>
-        <blockquote>
-          "Y si alguna vez sentiste algo lindo por míPerdóname, perdónameSi alguna vez sentiste algo lindo por míPerdóname, perdóname, bebé."
-        </blockquote>
-        <cite>- Shakira Gómez, Directora de Marketing</cite>
-      </section>
+        <!-- Funcionalidades Clave -->
+        <section>
+          <h2>✨ Lo que puedes hacer</h2>
+          <ul>
+            <li class="fragment">
+              📧 <strong>Contactar fácilmente</strong> - Formulario simple y
+              seguro
+            </li>
+            <li class="fragment">
+              🌟 <strong>Ver testimonios</strong> - Opiniones de clientes reales
+            </li>
+            <li class="fragment">
+              📱 <strong>Instalar como app</strong> - Acceso directo desde tu
+              teléfono
+            </li>
+            <li class="fragment">
+              🎯 <strong>Explorar servicios</strong> - Descubre lo que ofrecemos
+            </li>
+            <li class="fragment">
+              💬 <strong>Saludo personalizado</strong> - Te recordamos tu nombre
+            </li>
+          </ul>
+        </section>
 
-      <!-- Métricas Simples -->
-      <section>
-        <h2>📊 Resultados</h2>
-        <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; text-align: center;">
-          <div>
-            <h3>98%</h3>
-            <p>Performance</p>
+        <!-- Beneficios para el Cliente -->
+        <section>
+          <h2>💡 ¿Por qué elegirnos?</h2>
+          <div class="r-stack">
+            <div>
+              <h3>Profesionalismo</h3>
+              <p>Trabajamos con pasión y dedicación</p>
+              <h3>Rapidez</h3>
+              <p>Entregas puntuales y eficientes</p>
+              <h3>Creatividad</h3>
+              <p>Diseños únicos que destacan</p>
+              <h3>Confianza</h3>
+              <p>Clientes satisfechos nos respaldan</p>
+            </div>
           </div>
-          <div>
-            <h3>100%</h3>
-            <p>Accesibilidad</p>
-          </div>
-          <div>
-            <h3>1.8s</h3>
-            <p>Tiempo de carga</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Tecnología (breve) -->
-      <section>
-        <h2>🛠️ Tecnología Moderna</h2>
-        <p>Usamos las mejores herramientas para crear experiencias increíbles:</p>
-        <ul>
-          <li class="fragment">💻 Diseño responsive para todos los dispositivos</li>
-          <li class="fragment">🔒 Seguridad avanzada para proteger tus datos</li>
-          <li class="fragment">⚡ Optimización para velocidad</li>
-          <li class="fragment">📱 Funciona como una app nativa</li>
-        </ul>
-      </section>
+        <!-- Testimonios -->
+        <section>
+          <h2>⭐ Lo que dicen nuestros clientes</h2>
+          <blockquote>
+            "Y si alguna vez sentiste algo lindo por míPerdóname, perdónameSi
+            alguna vez sentiste algo lindo por míPerdóname, perdóname, bebé."
+          </blockquote>
+          <cite>- Shakira Gómez, Directora de Marketing</cite>
+        </section>
 
-      <!-- Documentación -->
-      <section>
-        <h2>📚 Todo Documentado</h2>
-        <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;">
-          <div>
-            <h4>Para Usuarios</h4>
-            <ul>
-              <li>Guía paso a paso</li>
-              <li>Preguntas frecuentes</li>
-              <li>Soluciones a problemas</li>
-            </ul>
+        <!-- Métricas Simples -->
+        <section>
+          <h2>📊 Resultados</h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 2rem;
+              text-align: center;
+            "
+          >
+            <div>
+              <h3>98%</h3>
+              <p>Performance</p>
+            </div>
+            <div>
+              <h3>100%</h3>
+              <p>Accesibilidad</p>
+            </div>
+            <div>
+              <h3>1.8s</h3>
+              <p>Tiempo de carga</p>
+            </div>
           </div>
-          <div>
-            <h4>Para Desarrolladores</h4>
-            <ul>
-              <li>Arquitectura técnica</li>
-              <li>API y funcionalidades</li>
-              <li>Guías de instalación</li>
-            </ul>
+        </section>
+
+        <!-- Tecnología (breve) -->
+        <section>
+          <h2>🛠️ Tecnología Moderna</h2>
+          <p>
+            Usamos las mejores herramientas para crear experiencias increíbles:
+          </p>
+          <ul>
+            <li class="fragment">
+              💻 Diseño responsive para todos los dispositivos
+            </li>
+            <li class="fragment">
+              🔒 Seguridad avanzada para proteger tus datos
+            </li>
+            <li class="fragment">⚡ Optimización para velocidad</li>
+            <li class="fragment">📱 Funciona como una app nativa</li>
+          </ul>
+        </section>
+
+        <!-- Documentación -->
+        <section>
+          <h2>📚 Todo Documentado</h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 2rem;
+            "
+          >
+            <div>
+              <h4>Para Usuarios</h4>
+              <ul>
+                <li>Guía paso a paso</li>
+                <li>Preguntas frecuentes</li>
+                <li>Soluciones a problemas</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Para Desarrolladores</h4>
+              <ul>
+                <li>Arquitectura técnica</li>
+                <li>API y funcionalidades</li>
+                <li>Guías de instalación</li>
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Cierre -->
-      <section data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)">
-        <h2>¡Hablemos de tu proyecto!</h2>
-        <p>Atalaya Studio<br>Diseño gráfico profesional</p>
-        <p>
-          <small>
-            <a href="https://github.com/jhonpirr11/Atalaya-Studio---Uniasturias">Ver código</a> | 
-            <a href="https://serene-heliotrope-713bf8.netlify.app">Visitar sitio</a>
-          </small>
-        </p>
-      </section>
-
+        <!-- Cierre -->
+        <section
+          data-background-gradient="linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%)"
+        >
+          <h2>¡Hablemos de tu proyecto!</h2>
+          <p>Atalaya Studio<br />Diseño gráfico profesional</p>
+          <p>
+            <small>
+              <a
+                href="https://github.com/jhonpirr11/Atalaya-Studio---Uniasturias"
+                >Ver código</a
+              >
+              |
+              <a href="https://serene-heliotrope-713bf8.netlify.app"
+                >Visitar sitio</a
+              >
+            </small>
+          </p>
+        </section>
+      </div>
     </div>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/plugin/notes/notes.js"></script>
-  <script>
-    Reveal.initialize({
-      hash: true,
-      transition: 'slide',
-      backgroundTransition: 'fade',
-      width: '95%',
-      height: '95%',
-      margin: 0.1,
-      plugins: [ RevealNotes ]
-    });
-  </script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.0/plugin/notes/notes.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        transition: "slide",
+        backgroundTransition: "fade",
+        width: "95%",
+        height: "95%",
+        margin: 0.1,
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
 </html>
-

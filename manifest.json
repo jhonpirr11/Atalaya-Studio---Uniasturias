@@ -34,7 +34,7 @@
       "icons": [{ "src": "icon-contact-96.png", "sizes": "96x96" }]
     },
     {
-      "name": "Servicios", 
+      "name": "Servicios",
       "short_name": "Servicios",
       "description": "Nuestros servicios",
       "url": "/#servicios",
