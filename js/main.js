@@ -1,295 +1,356 @@
-// Atalaya Studio - Main JavaScript
-import { getTestimonials, submitContactForm, toggleDarkMode, saveUserPreference, loadUserPreference } from './api.js';
+// Atalaya Studio - Main JavaScript optimizado
+// Mejoras: IntersectionObserver, debounce scroll, lazy testimonials, error boundaries
 
-// Initialize theme
-const isDarkMode = loadUserPreference('darkMode', false);
-document.body.classList.toggle('dark-mode', isDarkMode);
+import {
+  getTestimonials,
+  submitContactForm,
+  toggleDarkMode,
+  saveUserPreference,
+  loadUserPreference,
+} from "./api.js";
 
-// Cargar preferencias de usuario nombre
-const savedName = loadUserPreference('userName', '');
+// Utilidades de performance
+const debounce = (func, wait) => {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func.apply(this, args), wait);
+  };
+};
 
-const nameInput = document.getElementById('name');
-if (savedName && nameInput) {
-    nameInput.value = savedName;
+const observerOptions = {
+  rootMargin: "50px",
+  threshold: 0.1,
+};
+
+// Inicialización lazy
+let testimonialsLoaded = false;
+// let servicesObserver = null; // No usado actualmente
+let scrollHandler = null;
+
+// Initialize theme (async safe)
+const initTheme = async () => {
+  try {
+    const isDarkMode = loadUserPreference("darkMode", false);
+    document.body.classList.toggle("dark-mode", isDarkMode);
+    return isDarkMode;
+  } catch (e) {
+    console.warn("Theme init error:", e);
+    return false;
+  }
+};
+
+// DOM ready check
+const ready = (fn) => {
+  if (document.readyState !== "loading") {
+    fn();
+  } else {
+    document.addEventListener("DOMContentLoaded", fn);
+  }
+};
+
+ready(async () => {
+  const isDarkMode = await initTheme();
+
+  // User greeting (optimized)
+  renderGreeting();
+
+  // Theme toggle
+  initThemeToggle(isDarkMode);
+
+  // Navbar scroll (debounced)
+  initNavbarScroll();
+
+  // Smooth scroll anchors
+  initSmoothScroll();
+
+  // Form handling
+  initContactForm();
+
+  // Service tracking (IntersectionObserver)
+  initServiceTracking();
+
+  // Lazy testimonials
+  initLazyTestimonials();
+});
+
+function renderGreeting() {
+  const heroContent = document.querySelector(".hero .hero-content");
+  if (!heroContent) return;
+
+  const name = loadUserPreference("userName", "");
+  if (name) {
+    let greeting = document.getElementById("user-greeting");
+    if (!greeting) {
+      greeting = document.createElement("div");
+      greeting.id = "user-greeting";
+      greeting.className = "mb-3 text-muted user-greeting";
+      greeting.textContent = `¡Hola de nuevo, ${name}!`;
+      heroContent.insertBefore(greeting, heroContent.firstChild);
+    }
+  }
 }
 
-function renderRecentServices() {
-    const container = document.getElementById('recent-services');
-    if (!container) return;
+function initThemeToggle(isDarkMode) {
+  const themeToggle = document.getElementById("theme-toggle");
+  if (!themeToggle) return;
 
-    const services = loadUserPreference('lastServices', []);
-    if (!services.length) {
-        container.textContent = 'Explora nuestros servicios para descubrir lo que podemos hacer por ti.';
-        return;
+  updateThemeIcon(themeToggle, isDarkMode);
+
+  themeToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const newMode = toggleDarkMode();
+    updateThemeIcon(themeToggle, newMode);
+
+    // Microinteracción optimizada
+    themeToggle.animate(
+      [
+        { transform: "scale(0.95) rotate(180deg)", offset: 0.1 },
+        { transform: "scale(1) rotate(360deg)", offset: 1 },
+      ],
+      { duration: 200, fill: "forwards" },
+    );
+  });
+}
+
+function updateThemeIcon(toggleEl, isDark) {
+  const icon = toggleEl.querySelector("i");
+  if (icon) {
+    icon.className = isDark ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    toggleEl.title = isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  }
+}
+
+function initNavbarScroll() {
+  const navbar = document.getElementById("main-navbar");
+  if (!navbar) return;
+
+  let lastScrollTop = 0;
+  scrollHandler = debounce(() => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+    // Hide/show navbar
+    if (scrollTop > lastScrollTop && scrollTop > 100) {
+      navbar.style.transform = "translateY(-100%)";
+    } else {
+      navbar.style.transform = "translateY(0)";
     }
+    lastScrollTop = scrollTop;
 
-    container.innerHTML = `Últimos servicios vistos: <strong>${services.join(' · ')}</strong>`;
+    // Scrolled state
+    navbar.classList.toggle("scrolled", scrollTop > 50);
+  }, 10);
+
+  window.addEventListener("scroll", scrollHandler, { passive: true });
+}
+
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      e.preventDefault();
+      const targetId = anchor.getAttribute("href").substring(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+  });
+}
+
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!validateForm(form)) return;
+
+    const formData = getFormData(form);
+    await handleFormSubmit(formData, submitBtn, form);
+  });
+
+  // Real-time validation
+  form
+    .querySelectorAll(
+      'input[required], textarea[required], input[type="checkbox"][required]',
+    )
+    .forEach((field) => {
+      field.addEventListener("blur", () => validateField(field));
+      field.addEventListener("input", () => clearFieldError(field));
+    });
+}
+
+function validateForm(form) {
+  let isValid = true;
+  form.querySelectorAll("[required]").forEach((field) => {
+    if (!validateField(field)) isValid = false;
+  });
+  return isValid;
+}
+
+function validateField(field) {
+  const value = field.value?.trim();
+  const isCheckbox = field.type === "checkbox";
+
+  if (
+    isCheckbox
+      ? !field.checked
+      : !value || value.length < (field.minLength || 2)
+  ) {
+    field.classList.add("is-invalid");
+    field.classList.remove("is-valid");
+    return false;
+  }
+
+  field.classList.add("is-valid");
+  field.classList.remove("is-invalid");
+  return true;
+}
+
+function clearFieldError(field) {
+  field.classList.remove("is-invalid");
+}
+
+function getFormData(form) {
+  const formData = new FormData(form);
+  return Object.fromEntries(formData.entries());
+}
+
+async function handleFormSubmit(formData, submitBtn, form) {
+  submitBtn.disabled = true;
+  submitBtn.innerHTML =
+    '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Enviando...';
+
+  try {
+    const _response = await submitContactForm(formData);
+
+    saveUserPreference("userName", formData.name);
+    renderGreeting();
+
+    showSuccessMessage();
+    form.reset();
+    form.querySelectorAll("input, textarea").forEach((field) => {
+      field.classList.remove("is-valid", "is-invalid");
+    });
+  } catch (error) {
+    console.error("Form submit error:", error);
+    submitBtn.textContent = "Error. Reintentar";
+    setTimeout(() => {
+      submitBtn.textContent = "Enviar mensaje";
+      submitBtn.disabled = false;
+    }, 2000);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = "Enviar mensaje";
+  }
+}
+
+function showSuccessMessage() {
+  const successEl = document.getElementById("form-success");
+  if (successEl) {
+    successEl.classList.add("show");
+    setTimeout(() => successEl.classList.remove("show"), 5000);
+  }
+}
+
+function initServiceTracking() {
+  const serviceCards = document.querySelectorAll(".servicio-card");
+  if (!serviceCards.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const title = entry.target
+          .querySelector(".card-title")
+          ?.textContent?.trim();
+        if (title) trackServiceView(title);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  serviceCards.forEach((card) => observer.observe(card));
 }
 
 function trackServiceView(serviceName) {
-    const current = loadUserPreference('lastServices', []);
-    const next = [serviceName, ...current.filter(s => s !== serviceName)].slice(0, 3);
-    saveUserPreference('lastServices', next);
-    renderRecentServices();
+  try {
+    const services = loadUserPreference("lastServices", []);
+    const next = [
+      serviceName,
+      ...services.filter((s) => s !== serviceName),
+    ].slice(0, 3);
+    saveUserPreference("lastServices", next);
+  } catch (e) {
+    console.warn("Service tracking error:", e);
+  }
 }
 
-function renderGreeting() {
-    const heroContent = document.querySelector('.hero .hero-content');
-    if (!heroContent) return;
+function initLazyTestimonials() {
+  const grid = document.getElementById("testimonials-grid");
+  const loader = document.getElementById("testimonials-loader");
 
-    let greeting = document.getElementById('user-greeting');
-    if (!greeting) {
-        greeting = document.createElement('div');
-        greeting.id = 'user-greeting';
-        greeting.className = 'mb-3 text-muted';
-        heroContent.insertBefore(greeting, heroContent.firstChild);
-    }
+  if (!grid || !loader || testimonialsLoaded) return;
 
-    const name = loadUserPreference('userName', '');
-    greeting.textContent = name ? `¡Bienvenido de nuevo, ${name}!` : 'Bienvenido a Atalaya Studio.';
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        loadTestimonials(grid, loader);
+        observer.disconnect();
+      }
+    },
+    { rootMargin: "20px" },
+  );
 
-    // validar que exista el contenedor de servicios vistos
-    let recent = document.getElementById('recent-services');
-    if (!recent) {
-        recent = document.createElement('div');
-        recent.id = 'recent-services';
-        recent.className = 'text-secondary small mb-3';
-        greeting.insertAdjacentElement('afterend', recent);
-    }
-
-    renderRecentServices();
+  observer.observe(loader);
 }
 
-renderGreeting();
+async function loadTestimonials(grid, loader) {
+  testimonialsLoaded = true;
+  loader.style.display = "none";
 
-// boton de toggle de tema
-const themeToggle = document.getElementById('theme-toggle');
-if (themeToggle) {
-    updateThemeIcon(isDarkMode);
-    themeToggle.addEventListener('click', () => {
-        console.log('Botón presionado');
-        const newMode = toggleDarkMode();
-        updateThemeIcon(newMode);
-        
-        
-        // Microinteracción
-        themeToggle.style.transform = 'scale(0.95) rotate(180deg)';
-        setTimeout(() => {
-            themeToggle.style.transform = '';
-        }, 200);
+  try {
+    const testimonials = await getTestimonials();
+    testimonials.forEach((t) => {
+      const article = document.createElement("article");
+      article.className = "testimonio";
+      article.setAttribute("role", "article");
+
+      const initials = t.autor
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase();
+
+      article.innerHTML = `
+                <blockquote>${t.texto}</blockquote>
+                <cite>
+                    <div class="avatar" aria-hidden="true">${initials}</div>
+                    <div>
+                        <strong>${t.autor}</strong>
+                        <span>${t.cargo}</span>
+                    </div>
+                </cite>
+            `;
+
+      grid.appendChild(article);
     });
+  } catch (error) {
+    console.error("Testimonials load error:", error);
+    loader.innerHTML =
+      '<p aria-label="Error">Error al cargar testimonios. Recarga la página.</p>';
+  }
 }
 
-function updateThemeIcon(isDark) {
-    const icon = themeToggle.querySelector('i');
-    if (isDark) {
-        icon.className = 'bi bi-sun-fill';
-        themeToggle.title = 'Cambiar a modo claro';
-    } else {
-        icon.className = 'bi bi-moon-stars-fill';
-        themeToggle.title = 'Cambiar a modo oscuro';
-    }
-}
-
-// Navbar Bootstrap con efectos
-const navbar = document.getElementById('main-navbar');
-
-// Navbar scroll effect
-let lastScrollTop = 0;
-window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    
-    if (scrollTop > lastScrollTop && scrollTop > 100) {
-        navbar.style.transform = 'translateY(-100%)';
-    } else {
-        navbar.style.transform = 'translateY(0)';
-    }
-    lastScrollTop = scrollTop;
-    
-    // Navbar scrolled class
-    if (scrollTop > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+// Cleanup on page unload
+window.addEventListener("beforeunload", () => {
+  if (scrollHandler) window.removeEventListener("scroll", scrollHandler);
 });
 
-// Navbar Bootstrap usa data-bs-toggle, no necesita JS manual
-// Pero añadimos smooth scroll mejorado para todos los links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// Formulario de contacto con microinteracciones
-const formulario = document.getElementById('contact-form');
-
-if (formulario) {
-    // Ripple effect en botón submit
-    const submitBtn = formulario.querySelector('button[type="submit"]');
-    submitBtn.addEventListener('click', function(e) {
-        this.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            this.style.transform = '';
-        }, 150);
-    });
-
-    formulario.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        // Validar campos
-        const nombre = document.getElementById('name');
-        const email = document.getElementById('email');
-        const mensaje = document.getElementById('message');
-        const privacidad = document.getElementById('privacy');
-        
-        let valido = true;
-        
-        if (!nombre.value.trim() || nombre.value.trim().length < 2) {
-            nombre.classList.add('invalid');
-            nombre.classList.remove('valid');
-            nombre.style.animation = 'shake 0.5s';
-            valido = false;
-        } else {
-            nombre.classList.remove('invalid');
-            nombre.classList.add('valid');
-        }
-        
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email.value.trim() || !emailRegex.test(email.value)) {
-            email.classList.add('invalid');
-            email.classList.remove('valid');
-            email.style.animation = 'shake 0.5s';
-            valido = false;
-        } else {
-            email.classList.remove('invalid');
-            email.classList.add('valid');
-        }
-        
-        if (!mensaje.value.trim() || mensaje.value.trim().length < 10) {
-            mensaje.classList.add('invalid');
-            mensaje.classList.remove('valid');
-            mensaje.style.animation = 'shake 0.5s';
-            valido = false;
-        } else {
-            mensaje.classList.remove('invalid');
-            mensaje.classList.add('valid');
-        }
-        
-        if (!privacidad.checked) {
-            privacidad.parentElement.style.animation = 'shake 0.5s';
-            valido = false;
-        }
-        
-        if (!valido) {
-            setTimeout(() => {
-                document.querySelectorAll('[style*="animation"]').forEach(el => {
-                    el.style.animation = '';
-                });
-            }, 500);
-            return;
-        }
-        
-        const formData = {
-            name: nombre.value.trim(),
-            email: email.value.trim(),
-            subject: document.getElementById('subject')?.value.trim() || '',
-            message: mensaje.value.trim()
-        };
-        
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
-        
-        try {
-            const response = await submitContactForm(formData);
-
-            // Guardar nombre el nombre en preferencias para mostrar un saludo personalizado
-            saveUserPreference('userName', formData.name);
-            renderGreeting();
-
-            const formSuccess = document.getElementById('form-success');
-            formSuccess.classList.add('mostrar');
-            formSuccess.style.animation = 'fadeInUp 0.5s';
-            formulario.reset();
-            [nombre, email, mensaje].forEach(campo => {
-                campo.classList.remove('valid', 'invalid');
-            });
-            setTimeout(() => formSuccess.classList.remove('mostrar'), 5000);
-        } catch (error) {
-            console.error('Error:', error);
-            submitBtn.textContent = 'Error. Reintentar';
-            setTimeout(() => submitBtn.textContent = 'Enviar mensaje', 2000);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Enviar mensaje';
-        }
-    });
-
-    // Validación en tiempo real con feedback visual
-    formulario.querySelectorAll('input, textarea').forEach(input => {
-        input.addEventListener('blur', function() {
-            if (this.value.trim()) this.classList.add('valid');
-        });
-        input.addEventListener('input', function() {
-            this.classList.remove('invalid');
-        });
-    });
-}
-
-// Seguimiento de servicios vistos 
-const serviceCards = document.querySelectorAll('.servicio-card');
-serviceCards.forEach(card => {
-    card.addEventListener('click', () => {
-        const title = card.querySelector('.card-title')?.textContent?.trim();
-        if (title) trackServiceView(title);
-    });
-});
-
-// Cargar testimonios usando api.js
-const gridTestimonios = document.getElementById('testimonials-grid');
-const loader = document.getElementById('testimonials-loader');
-
-if (gridTestimonios && loader) {
-    
-    getTestimonials()
-        .then(testimonios => {
-            loader.style.display = 'none';
-            
-            testimonios.forEach(t => {
-                const articulo = document.createElement('article');
-                articulo.className = 'testimonio';
-                
-                const iniciales = t.autor.split(' ').map(n => n[0]).join('').toUpperCase();
-                
-                articulo.innerHTML = `
-                    <blockquote>${t.texto}</blockquote>
-                    <cite>
-                        <div class="avatar">${iniciales}</div>
-                        <div>
-                            ${t.autor}
-                            <span>${t.cargo}</span>
-                        </div>
-                    </cite>
-                `;
-                
-                gridTestimonios.appendChild(articulo);
-            });
-            
-            console.log('Testimonios cargados correctamente');
-        })
-        .catch(error => {
-            console.error('Error al cargar testimonios:', error);
-            loader.innerHTML = '<p>Error al cargar testimonios. Por favor intenta más tarde.</p>';
-        });
-}
-
-console.log('Atalaya Studio cargado');
-
+console.log("Atalaya Studio JS optimizado cargado");

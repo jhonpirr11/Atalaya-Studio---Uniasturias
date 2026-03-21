@@ -1,23 +1,68 @@
 {
   "name": "atalaya-studio",
   "version": "1.0.0",
-  "description": "API backend para Atalaya Studio (Node.js + Express)",
+  "description": "Atalaya Studio - Landing optimizada con API Node.js/Express + Netlify Functions",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "build": "node build.js"
+    "build": "node build.js",
+    "build:prod": "esbuild js/main.js --bundle --minify --sourcemap --outfile=dist/js/main.min.js --format=esm && esbuild js/api.js --bundle --minify --sourcemap --outfile=dist/js/api.min.js --format=esm",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "prettier": "prettier --write \"**/*.{js,css,html,json,md}\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "prebuild": "npm run lint && npm run prettier"
   },
   "devDependencies": {
+    "esbuild": "^0.19.5",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "jest": "^29.7.0",
     "nodemon": "^2.0.22",
-    "esbuild": "^0.19.5"
+    "prettier": "^3.3.3"
   },
-  "keywords": ["atalaya", "studio", "express", "api"],
-  "author": "Atalaya Studio",
-  "license": "MIT",
   "dependencies": {
-    "express": "^4.18.2",
-    "morgan": "^1.10.0"
+    "sanitize-html": "^2.17.2"
+  },
+  "eslintConfig": {
+    "env": {
+      "browser": true,
+      "es2021": true,
+      "node": true
+    },
+    "extends": [
+      "eslint:recommended",
+      "prettier"
+    ],
+    "parserOptions": {
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-unused-vars": "off",
+      "no-console": "off",
+      "prefer-const": "error",
+      "no-var": "error"
+    },
+    "ignorePatterns": [
+      "dist/",
+      "node_modules/",
+      "netlify/",
+      "*.min.js"
+    ]
+  },
+  "keywords": [
+    "atalaya",
+    "studio",
+    "express",
+    "netlify",
+    "frontend"
+  ],
+  "author": "Atalaya Studio <jruizbautista11@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
-
