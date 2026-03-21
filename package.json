@@ -23,6 +23,9 @@
     "nodemon": "^2.0.22",
     "prettier": "^3.3.3"
   },
+  "dependencies": {
+    "sanitize-html": "^2.17.2"
+  },
   "eslintConfig": {
     "env": {
       "browser": true,
