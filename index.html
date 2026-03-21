@@ -3,45 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Atalaya Studio - Diseño gráfico ">
-    <title>Atalaya Studio</title>
+    <meta name="description" content="Atalaya Studio - Diseño gráfico profesional en Bogotá, Colombia. Especialistas en identidad visual, branding, diseño digital y print. Crea tu marca única con nosotros.">
+    <meta name="keywords" content="diseño gráfico, branding, identidad visual, diseño digital, Bogotá, Colombia, Atalaya Studio">
+    <meta name="author" content="Atalaya Studio">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Atalaya Studio - Diseño gráfico profesional">
+    <meta property="og:description" content="Creamos identidades visuales únicas que conectan con tu audiencia. Especialistas en branding y diseño digital en Bogotá.">
+    <meta property="og:image" content="https://serene-heliotrope-713bf8.netlify.app/og-image.jpg">
+    <meta property="og:url" content="https://atalaya.studio">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Atalaya Studio - Diseño gráfico profesional">
+    <meta name="twitter:description" content="Creamos identidades visuales únicas que conectan con tu audiencia.">
+    <meta name="twitter:image" content="https://serene-heliotrope-713bf8.netlify.app/og-image.jpg">
+    
+    <title>Atalaya Studio - Diseño gráfico profesional | Bogotá, Colombia</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Bootstrap CSS + Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Atalaya Studio",
+      "description": "Diseño gráfico profesional especializado en branding e identidad visual",
+      "url": "https://atalaya.studio",
+      "telephone": "+57-XXX-XXX-XXXX",
+      "email": "jruizbautista11@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogotá",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://instagram.com/atalayastudio",
+        "https://facebook.com/atalayastudio"
+      ]
+    }
+    </script>
 </head>
 <body>
-    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <a href="#main" class="skip-link" aria-label="Ir al contenido principal">Saltar al contenido principal</a>
     
-<header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm" id="main-navbar">
+    <header role="banner">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm" id="main-navbar" role="navigation" aria-label="Navegación principal">
             <div class="container">
-                <a class="navbar-brand fw-bold logo" href="/">
-                    <span class="text-primary">xD</span> Atalaya Studio
+                <a class="navbar-brand fw-bold logo" href="/" aria-label="Atalaya Studio - Inicio">
+                    <span class="text-primary" aria-hidden="true">AS</span> Atalaya Studio
                 </a>
                 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
                 </button>
                 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="#servicios">Servicios</a>
+                            <a class="nav-link" href="#servicios" aria-label="Ver nuestros servicios">Servicios</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#testimonios">Testimonios</a>
+                            <a class="nav-link" href="#testimonios" aria-label="Leer testimonios de clientes">Testimonios</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#contacto">Contacto</a>
+                            <a class="nav-link" href="#contacto" aria-label="Contactar con nosotros">Contacto</a>
                         </li>
                         <li class="nav-item">
-                            <button id="theme-toggle" class="btn btn-outline-primary btn-sm ms-2" title="Cambiar tema">
-                                <i class="bi bi-moon-stars-fill"></i>
+                            <button id="theme-toggle" class="btn btn-outline-primary btn-sm ms-2" title="Cambiar tema (claro/oscuro)" aria-label="Cambiar tema">
+                                <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
                             </button>
                         </li>
                     </ul>
@@ -50,23 +94,23 @@
         </nav>
     </header>
 
-    <main id="main">
+    <main id="main" role="main">
         <!-- Hero -->
-        <section class="hero">
+        <section class="hero" aria-labelledby="hero-title">
             <div class="container">
-        <div class="hero-content">
+                <div class="hero-content">
                     <div class="row gy-4 align-items-center">
                         <div class="col-lg-8">
-                            <h1 class="display-4 fw-bold mb-4">Creando <span class="text-primary">experiencias visuales</span></h1>
-                            <p class="lead mb-4">Somos Atalaya, una micro-startup de diseño gráfico especializada en crear identidades visuales únicas que conectan con tu audiencia.</p>
+                            <h1 class="display-4 fw-bold mb-4" id="hero-title">Creando <span class="text-primary">experiencias visuales</span> inolvidables</h1>
+                            <p class="lead mb-4">Somos Atalaya Studio, una micro-startup de diseño gráfico en Bogotá especializada en crear identidades visuales únicas que conectan con tu audiencia objetivo.</p>
                         </div>
                         <div class="col-lg-4"></div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="d-flex flex-wrap gap-3">
-                                <a href="#contacto" class="btn btn-primary btn-lg">Contáctanos</a>
-                                <a href="#servicios" class="btn btn-outline-primary btn-lg">Ver servicios</a>
+                                <a href="#contacto" class="btn btn-primary btn-lg" aria-label="Contactar ahora">Contáctanos</a>
+                                <a href="#servicios" class="btn btn-outline-primary btn-lg" aria-label="Explorar servicios">Ver servicios</a>
                             </div>
                         </div>
                     </div>
@@ -75,177 +119,182 @@
         </section>
 
         <!-- Servicios -->
-        <section id="servicios">
+        <section id="servicios" aria-labelledby="servicios-title">
             <div class="container">
-                <h2>Nuestros Servicios</h2>
-                <p>Soluciones integrales de diseño para tu marca</p>
+                <h2 id="servicios-title">Nuestros Servicios</h2>
+                <p>Soluciones integrales de diseño gráfico para potenciar tu marca</p>
                 
                 <div class="row g-4">
                     <div class="col-lg-3 col-md-6">
-                        <div class="card h-100 servicio-card">
+                        <article class="card h-100 servicio-card" role="article">
                             <div class="card-body text-center p-4">
-                                <div class="icono mb-3">🎯</div>
+                                <div class="icono mb-3" aria-hidden="true">🎯</div>
                                 <h3 class="card-title h5 mb-3">Identidad Visual</h3>
-                                <p class="card-text">Creamos logotipos, paletas de color y sistemas de marca que representan la esencia de tu negocio.</p>
+                                <p class="card-text">Creamos logotipos, paletas de color y sistemas de marca completos que representan la esencia única de tu negocio.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
                     
                     <div class="col-lg-3 col-md-6">
-                        <div class="card h-100 servicio-card">
+                        <article class="card h-100 servicio-card" role="article">
                             <div class="card-body text-center p-4">
-                                <div class="icono mb-3">📱</div>
+                                <div class="icono mb-3" aria-hidden="true">📱</div>
                                 <h3 class="card-title h5 mb-3">Diseño Digital</h3>
-                                <p class="card-text">Diseños para redes sociales, banners, infografías y contenido para plataformas digitales.</p>
+                                <p class="card-text">Diseños optimizados para redes sociales, banners publicitarios, infografías y contenido digital profesional.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
                     
                     <div class="col-lg-3 col-md-6">
-                        <div class="card h-100 servicio-card">
+                        <article class="card h-100 servicio-card" role="article">
                             <div class="card-body text-center p-4">
-                                <div class="icono mb-3">🔥</div>
+                                <div class="icono mb-3" aria-hidden="true">🖨️</div>
                                 <h3 class="card-title h5 mb-3">Print & Editorial</h3>
-                                <p class="card-text">Tarjetas de presentación, folletos, catálogos y material promocional.</p>
+                                <p class="card-text">Tarjetas de presentación, folletos promocionales, catálogos y todo tipo de material impreso profesional.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
                     
                     <div class="col-lg-3 col-md-6">
-                        <div class="card h-100 servicio-card">
+                        <article class="card h-100 servicio-card" role="article">
                             <div class="card-body text-center p-4">
-                                <div class="icono mb-3">🔥</div>
-                                <h3 class="card-title h5 mb-3">Branding</h3>
-                                <p class="card-text">Estrategia de marca completa para posicionar tu negocio.</p>
+                                <div class="icono mb-3" aria-hidden="true">🚀</div>
+                                <h3 class="card-title h5 mb-3">Branding Completo</h3>
+                                <p class="card-text">Estrategia integral de marca con posicionamiento y narrativa para el éxito de tu negocio.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Testimonios -->
-        <section id="testimonios">
+        <section id="testimonios" aria-labelledby="testimonios-title">
             <div class="container">
-                <h2>Lo que dicen nuestros clientes</h2>
-                <p>Experiencias de quienes confiaron en nosotros</p>
+                <h2 id="testimonios-title">Lo que dicen nuestros clientes</h2>
+                <p>Experiencias reales de quienes confiaron en Atalaya Studio</p>
                 
-                <div class="loader" id="testimonials-loader">
-                    <div class="spinner"></div>
-                    <p>Cargando testimonios...</p>
+                <div class="loader" id="testimonials-loader" aria-live="polite">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p aria-label="Estado de carga">Cargando testimonios...</p>
                 </div>
                 
-                <div class="testimonios-grid" id="testimonials-grid"></div>
+                <div class="testimonios-grid" id="testimonials-grid" role="region" aria-label="Testimonios de clientes"></div>
             </div>
         </section>
 
         <!-- Contacto -->
-        <section id="contacto">
+        <section id="contacto" aria-labelledby="contacto-title">
             <div class="container">
-                <h2>Hablemos</h2>
-                <p>¿Tienes algun proyecto en mente? Cuéntanos sobre él</p>
+                <h2 id="contacto-title">Empecemos tu proyecto</h2>
+                <p>¿Tienes un proyecto en mente? Cuéntanos los detalles y crearemos algo increíble juntos</p>
                 
                 <div class="contacto-grid">
-                    <form id="contact-form">
+                    <form id="contact-form" aria-labelledby="contacto-title" novalidate>
                         <div class="mb-4">
-                            <label for="name" class="form-label">Nombre completo <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="name" name="name" required minlength="2">
+                            <label for="name" class="form-label">Nombre completo <span class="text-danger" aria-label="requerido">*</span></label>
+                            <input type="text" class="form-control" id="name" name="name" required minlength="2" aria-describedby="name-help" aria-label="Tu nombre completo">
+                            <div id="name-help" class="form-text">Mínimo 2 caracteres</div>
                         </div>
                         
                         <div class="mb-4">
-                            <label for="email" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
-                            <input type="email" class="form-control" id="email" name="email" required>
+                            <label for="email" class="form-label">Correo electrónico <span class="text-danger" aria-label="requerido">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" required aria-describedby="email-help" aria-label="Tu dirección de correo electrónico">
+                            <div id="email-help" class="form-text">Te contactaremos aquí</div>
                         </div>
                         
                         <div class="mb-4">
                             <label for="subject" class="form-label">Asunto</label>
-                            <input type="text" class="form-control" id="subject" name="subject">
+                            <input type="text" class="form-control" id="subject" name="subject" maxlength="100" aria-label="Asunto del mensaje (opcional)">
                         </div>
                         
                         <div class="mb-4">
-                            <label for="message" class="form-label">Mensaje <span class="text-danger">*</span></label>
-                            <textarea class="form-control" id="message" name="message" rows="5" required minlength="10"></textarea>
+                            <label for="message" class="form-label">Mensaje <span class="text-danger" aria-label="requerido">*</span></label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required minlength="10" aria-describedby="message-help" aria-label="Describe tu proyecto (mínimo 10 caracteres)"></textarea>
+                            <div id="message-help" class="form-text">Cuéntanos sobre tu proyecto (mínimo 10 caracteres)</div>
                         </div>
                         
                         <div class="mb-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required>
+                                <input class="form-check-input" type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-help">
                                 <label class="form-check-label" for="privacy">
-                                    Acepto la política de privacidad <span class="text-danger">*</span>
+                                    Acepto la <a href="/privacy.html" target="_blank" rel="noopener">política de privacidad</a> <span class="text-danger" aria-label="requerido">*</span>
                                 </label>
+                                <div id="privacy-help" class="form-text">Necesario para procesar tu solicitud</div>
                             </div>
                         </div>
                         
                         <button type="submit" class="btn btn-primary btn-lg w-100">Enviar mensaje</button>
                         
-                        <div class="mensaje-exito" id="form-success" role="status" aria-live="polite">
-                            ✓ ¡Mensaje enviado con éxito! Te responderemos pronto.
+                        <div class="mensaje-exito" id="form-success" role="status" aria-live="polite" aria-atomic="true">
+                            ✓ ¡Mensaje enviado con éxito! Te responderemos en 24-48 horas.
                         </div>
                     </form>
                     
-                    <div class="info-contacto">
+                    <aside class="info-contacto" role="complementary" aria-label="Información de contacto">
                         <h3>Información de contacto</h3>
                         
                         <div class="info-item">
-                            <div class="icono">📧</div>
+                            <div class="icono" aria-hidden="true">📧</div>
                             <div>
                                 <p>Email</p>
-                                <a href="mailto:jruizbautista11@gmail.com">jruizbautista11@gmail.com</a>
+                                <a href="mailto:jruizbautista11@gmail.com" aria-label="Enviar email a Atalaya Studio">jruizbautista11@gmail.com</a>
                             </div>
                         </div>
                         
                         <div class="info-item">
-                            <div class="icono">📍</div>
+                            <div class="icono" aria-hidden="true">📍</div>
                             <div>
                                 <p>Ubicación</p>
-                                <p>BOgota , Colombia</p>
+                                <address>Bogotá, Colombia</address>
                             </div>
                         </div>
                         
                         <div class="info-item">
-                            <div class="icono">💬</div>
+                            <div class="icono" aria-hidden="true">💬</div>
                             <div>
                                 <p>Redes sociales</p>
-                                <div class="redes">
-                                    <p>Instagram</p>
-                                    <p>Facebook</p>
-                                    <p>LinkedIn</p>
-                                </div>
+                                <ul class="redes list-unstyled">
+                                    <li><a href="https://instagram.com/atalayastudio" target="_blank" rel="noopener me" aria-label="Instagram de Atalaya Studio">Instagram</a></li>
+                                    <li><a href="https://facebook.com/atalayastudio" target="_blank" rel="noopener me" aria-label="Facebook de Atalaya Studio">Facebook</a></li>
+                                    <li><a href="https://linkedin.com/company/atalayastudio" target="_blank" rel="noopener me" aria-label="LinkedIn de Atalaya Studio">LinkedIn</a></li>
+                                </ul>
                             </div>
                         </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <footer role="contentinfo" aria-label="Pie de página">
         <div class="container">
             <div>
-                <a href="/" class="logo"><span>xD</span> Atalaya Studio</a>
-                <p>Diseñando el futuro.</p>
+                <a href="/" class="logo" aria-label="Atalaya Studio - Inicio"><span aria-hidden="true">AS</span> Atalaya Studio</a>
+                <p>Diseñando el futuro de tu marca con pasión.</p>
             </div>
             
-            <ul>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#testimonios">Testimonios</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
+            <nav aria-label="Enlaces del pie de página">
+                <ul role="list">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
             
-        <div class="row g-4 mt-4 pt-3 border-top">
-            <div class="col-md-6">
-                <p class="mb-0">&copy; 2026 Atalaya Studio. Todos los derechos reservados.</p>
-            </div>
-            <div class="col-md-6 text-md-end">
-                <p class="mb-0">Made in ❤️ Colombia</p>
+            <div class="row g-4 mt-4 pt-3 border-top">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Atalaya Studio. Todos los derechos reservados. <a href="/privacy.html">Política de Privacidad</a> | <a href="/cookies.html">Cookies</a></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made in ❤️ Bogotá, Colombia</p>
+                </div>
             </div>
         </div>
-    </div>
-</footer>
+    </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script src="js/main.js" type="module"></script>
+    <!-- Bootstrap JS (defer para performance) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script defer src="js/main.js" type="module"></script>
 </body>
 </html>
-
