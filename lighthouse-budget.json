@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/v0.10.0/config-schema.json",
+  "assertions": {
+    "categories:performance": ["warn", { "maxNumericValue": 90 }],
+    "categories:accessibility": ["warn", { "maxNumericValue": 95 }],
+    "categories:best-practices": ["error", { "maxNumericValue": 95 }],
+    "categories:seo": ["warn", { "maxNumericValue": 95 }],
+    "categories:pwa": ["off"],
+    "largest-contentful-paint": ["warn", { "maxNumericValue": 2500 }],
+    "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+    "first-contentful-paint": ["warn", { "maxNumericValue": 1800 }]
+  }
+}
