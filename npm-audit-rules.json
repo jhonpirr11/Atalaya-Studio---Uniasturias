@@ -1,0 +1,8 @@
+{
+  "allow": [],
+  "deny": [],
+  "auditLevel": "high",
+  "error": {
+    "code": 1
+  }
+}
